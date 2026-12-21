@@ -1,0 +1,6 @@
+{
+  "Name": "Project_CICD_pipeline",
+  "ProjectType": "Process",
+  "Description": "Blank Process",
+  "MainFile": "Main.xaml"
+}
