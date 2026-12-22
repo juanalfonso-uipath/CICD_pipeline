@@ -56,6 +56,17 @@ jobs:
          Select-Object InterfaceAlias, IPAddress |
          Format-Table -AutoSize
 
+      - name: Check UiPath credentials
+        shell: bash
+        run: |
+          echo "ID length: ${#ORCH_CLIENT_ID}, secret length: ${#ORCH_SECRET}"
+          [[ "$ORCH_CLIENT_ID$ORCH_SECRET" =~ [[:space:]] ]] && echo "Whitespace found"
+          curl -sS -o /dev/null -w "HTTP %{http_code}\n" \
+          -X POST "https://staging.uipath.com/identity_/connect/token" \
+          --data-urlencode "grant_type=client_credentials" \
+          --data-urlencode "client_id=$ORCH_CLIENT_ID" \
+          --data-urlencode "client_secret=$ORCH_SECRET"
+
       - name: Login
         shell: bash
         run: |
