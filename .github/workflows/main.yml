@@ -7,7 +7,7 @@ on:
     branches: [ "main" ]
 
 env:
-  CLI_VERSION:      '1.205.0'
+  CLI_VERSION:      '1.208.0'
   NODE_VERSION:     '22'
   OUTPUT_DIR:       '/TEMP/OUTPUT'
   PROJECT_NAME: Project_CICD_pipeline
