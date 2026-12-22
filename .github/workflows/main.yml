@@ -10,11 +10,11 @@ env:
   CLI_VERSION:      '1.205.0'
   NODE_VERSION:     '22'
   OUTPUT_DIR:       '/TEMP/OUTPUT'
-  PROJECT_NAME: My_Project_Name
+  PROJECT_NAME: Project_CICD_pipeline
   ORCH_CLIENT_ID: ${{ secrets.APP_ID }} #create in repository
   ORCH_SECRET: ${{ secrets.APP_SECRET }} #create in repository
-  TENANT_NAME:      'DefaultTenant'
-  AUTHORITY_URL:     'https://cloud.uipath.com/tamjuan'
+  TENANT_NAME:      'Prod'
+  AUTHORITY_URL:     https://staging.uipath.com/stagingjuan/'
 
 jobs:
   build:
@@ -59,7 +59,7 @@ jobs:
       - name: Login
         shell: bash
         run: |
-          uip login --client-id "${{ env.ORCH_CLIENT_ID }}" --client-secret "${{ env.ORCH_SECRET }}" --tenant "${{ env.TENANT_NAME }}" --authority "${{ env.AUTHORITY_URL }}"
+          uip login --authority "${{ env.AUTHORITY_URL }}" --client-id "${{ env.ORCH_CLIENT_ID }}" --client-secret "${{ env.ORCH_SECRET }}" --tenant "${{ env.TENANT_NAME }}" 
       
       - name: Compute next version
         id: version
