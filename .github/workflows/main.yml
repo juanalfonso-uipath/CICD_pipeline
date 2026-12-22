@@ -70,7 +70,11 @@ jobs:
       - name: Login
         shell: bash
         run: |
-          uip login --authority "${{ env.AUTHORITY_URL }}" --client-id "${{ env.ORCH_CLIENT_ID }}" --client-secret "${{ env.ORCH_SECRET }}" --tenant "${{ env.TENANT_NAME }}" 
+          uip login \
+          --authority "$AUTHORITY_URL" \
+          --client-id env.ORCH_CLIENT_ID \
+          --client-secret env.ORCH_SECRET \
+          --tenant "$TENANT_NAME"
       
       - name: Compute next version
         id: version
